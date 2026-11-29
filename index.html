@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>Split Focus - a 90-second booth game</title>
+    <link rel="stylesheet" href="/src/app/style.css" />
+  </head>
+  <body>
+    <div id="viewport">
+      <div id="frame">
+        <canvas id="stage" width="1280" height="720" aria-label="Game field"></canvas>
+
+        <section class="screen" id="s-attract" data-phase="attract">
+          <div class="card title">
+            <p class="eyebrow">90 seconds · mouse only</p>
+            <h1>SPLIT <span>FOCUS</span></h1>
+            <p class="lead">Hit the rings. Stop the threats on the map. Can your aim hold while you watch?</p>
+            <button class="primary huge" id="btn-start" type="button">Click anywhere to play</button>
+            <ol class="mini-board" id="attract-board" aria-label="Today's best"></ol>
+          </div>
+        </section>
+
+        <section class="screen" id="s-countdown" data-phase="countdown" hidden>
+          <div class="count" id="count" aria-live="assertive">3</div>
+          <p class="count-note">Get ready</p>
+        </section>
+
+        <section class="screen" id="s-results" data-phase="results" hidden>
+          <div class="card results">
+            <div class="tier-badge" id="r-tier">Ember</div>
+            <div class="score" id="r-score">0</div>
+            <div class="tiles">
+              <div class="tile"><span class="v" id="r-acc">-</span><span class="k">Accuracy</span></div>
+              <div class="tile"><span class="v" id="r-react">-</span><span class="k">Median reaction</span></div>
+              <div class="tile"><span class="v" id="r-aware">-</span><span class="k">Map threats stopped</span></div>
+              <div class="tile"><span class="v" id="r-split">-</span><span class="k">Split cost</span></div>
+            </div>
+            <p class="insight" id="r-insight"></p>
+            <p class="place" id="r-place"></p>
+            <div class="row">
+              <button class="primary" id="btn-save" type="button">Save my score</button>
+              <button class="ghost" id="btn-skip" type="button">Skip</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="s-initials" data-phase="initials" hidden>
+          <div class="card initials">
+            <h2>Enter your initials</h2>
+            <div class="pickers" id="pickers"></div>
+            <p class="hint">Click the arrows, or just type on the keyboard</p>
+            <div class="row">
+              <button class="primary" id="btn-confirm" type="button">Save</button>
+              <button class="ghost" id="btn-cancel" type="button">Cancel</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="s-saved" data-phase="saved" hidden>
+          <div class="card board-card">
+            <h2 id="saved-title">Today's board</h2>
+            <ol class="board" id="saved-board"></ol>
+            <p class="hint" id="saved-note"></p>
+            <button class="primary" id="btn-next" type="button">Next player</button>
+          </div>
+        </section>
+
+        <button id="btn-mute" type="button" aria-label="Mute sound" title="Sound on/off (M)">SND</button>
+        <div id="notice" role="status" hidden></div>
+      </div>
+    </div>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>
