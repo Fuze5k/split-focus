@@ -304,6 +304,7 @@ function frameLoop(now: number): void {
     }
     if (game.finished) flow.gameFinished()
   } else if (flow.phase === 'attract') {
+    view.dim = 0 // the demo is the lesson: keep it in full light
     stepDemo(dt)
     shown = demo.game
     view.cursor = demo.bot.lastClick ? glide(demo.bot.lastClick, dt) : null

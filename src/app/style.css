@@ -62,12 +62,48 @@ body {
 .screen button {
   pointer-events: auto;
 }
+/* The title card takes the place of the chain panel, so the whole demo (arena and map) stays in view. */
 #s-attract {
-  place-items: start start;
-  padding: 118px 0 0 52px;
+  place-items: end end;
+  padding: 0 24px 38px 0; /* stays clear of the sound button */
 }
 #s-attract .card {
-  background: rgba(8, 13, 30, 0.84);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 336px;
+  height: 232px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  text-align: center;
+  background: var(--panel);
+}
+#s-attract .eyebrow {
+  margin: 0;
+  font-size: 12px;
+}
+#s-attract h1 {
+  font-size: 40px;
+}
+#s-attract .lead {
+  margin: 0;
+  font-size: 15px;
+}
+#s-attract button.huge {
+  font-size: 19px;
+  padding: 10px 12px;
+}
+#s-attract .mini-board {
+  margin: 0;
+  gap: 6px;
+}
+#s-attract .mini-board li {
+  font-size: 13px;
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+#s-attract .mini-board:empty::before {
+  font-size: 13px;
 }
 .card {
   background: rgba(8, 13, 30, 0.92);

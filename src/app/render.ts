@@ -103,6 +103,7 @@ export function draw(ctx: CanvasRenderingContext2D, game: Game, view: View): voi
   drawArena(ctx, game, view)
   drawMinimap(ctx, game, view)
   drawSidePanel(ctx, game)
+  drawFirstLabels(ctx, game)
   drawEffects(ctx, view)
   if (view.dim > 0) {
     ctx.fillStyle = `rgba(6,10,22,${view.dim})`
@@ -402,6 +403,32 @@ function drawEffects(ctx: CanvasRenderingContext2D, view: View): void {
     ctx.fillStyle = g
     ctx.fillRect(0, 0, W, H)
   }
+}
+
+/** Until the player has done each job once, the ring and the threat to act on say what to do with them. */
+function drawFirstLabels(ctx: CanvasRenderingContext2D, game: Game): void {
+  const ring = game.records.hits.length === 0 ? game.targets.find((tg) => tg.kind === 'pop') : undefined
+  if (ring) {
+    const below = ring.y + ring.r + 30 < ARENA.y + ARENA.h - 16
+    tag(ctx, 'CLICK', ring.x, below ? ring.y + ring.r + 30 : ring.y - ring.r - 30, COLORS.cyan)
+  }
+  const th = game.records.intercepts.length === 0 ? game.threats[0] : undefined
+  if (th) {
+    const x = Math.min(MINIMAP.x + MINIMAP.w - 36, Math.max(MINIMAP.x + 36, th.x))
+    tag(ctx, 'STOP', x, th.y < CORE.y ? th.y + 34 : th.y - 34, COLORS.amber)
+  }
+}
+
+function tag(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, color: string): void {
+  ctx.font = font(20, 800)
+  const w = ctx.measureText(text).width + 22
+  ctx.fillStyle = color
+  roundRect(ctx, x - w / 2, y - 15, w, 30, 9)
+  ctx.fill()
+  ctx.fillStyle = COLORS.bg
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(text, x, y + 1)
 }
 
 function drawCursor(ctx: CanvasRenderingContext2D, x: number, y: number): void {
