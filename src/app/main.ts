@@ -99,8 +99,9 @@ function fillResults(p: Profile): void {
   $('r-aware').textContent = p.awareness === null ? '-' : `${Math.round(p.awareness * 100)}%`
   $('r-split').textContent = p.splitCostMs === null ? '-' : `${p.splitCostMs > 0 ? '+' : ''}${p.splitCostMs} ms`
   $('r-insight').textContent = insight(p)
-  const place = projectedPlace(snapshot, p.score)
-  const cutoff = snapshot.today[snapshot.today.length - 1]
+  // a run without a single point has no place to brag about, even on an empty board
+  const place = p.score > 0 ? projectedPlace(snapshot, p.score) : null
+  const cutoff = p.score > 0 ? snapshot.today[snapshot.today.length - 1] : undefined
   $('r-place').textContent =
     place !== null
       ? `That is #${place} on today's board!`
