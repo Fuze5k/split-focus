@@ -21,7 +21,7 @@ with no third-party game assets, names or art, and it uses no data from the hack
 
 | Booth need | How the game meets it |
 |---|---|
-| Understood in seconds, no tutorial | Mouse or touch only. The title screen plays a live demo behind the card; the HUD legend shows the three symbols (click the ring, skip the pink diamond, stop the orange diamond). Decoys differ by **shape**, not only colour. |
+| Understood in seconds, no tutorial | Mouse only. The title screen plays a live demo in full view, and in a run the first ring and the first threat are labelled until you have handled one of each; the HUD legend shows the four symbols (click the ring, skip the pink diamond, stop the orange arrow, leave the blue friends alone). Decoys and threats differ by **shape**, not only colour. |
 | Under 3 minutes | 90 seconds of play, 3 s countdown, then score and initials. A whole visit is about two minutes. |
 | Resets cleanly between players | Every screen has a timeout back to the title screen, so a player who walks away never leaves it stuck. A new `Game` object is created for every run (nothing carries over); switching tabs or the screen sleeping aborts a half-played game. `Esc` resets from any screen. |
 | Stays responsive in long use | Fixed-step simulation, capped number of live objects, no memory growth between runs. A test plays 300 sessions in a row; the end-to-end run plays complete sessions through a real browser. |
