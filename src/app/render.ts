@@ -267,23 +267,29 @@ function drawThreat(ctx: CanvasRenderingContext2D, th: Threat, t: number): void 
   line(ctx, th.x, th.y, CORE.x, CORE.y)
   ctx.setLineDash([])
   ctx.globalAlpha = alpha
-  const s = 14
-  ctx.fillStyle = left < 0.35 ? COLORS.magenta : COLORS.amber
+  // threats are orange in every state and the only arrow on screen: it points where it is going
+  arrow(ctx, th.x, th.y, Math.atan2(CORE.y - th.y, CORE.x - th.x), 16)
+  if (left < 0.35) {
+    // close to the core: an orange ring around it, never a change of colour or shape
+    ctx.strokeStyle = COLORS.amber
+    ctx.lineWidth = 2.5
+    ctx.beginPath()
+    ctx.arc(th.x, th.y, 20 + 3 * Math.sin(t / 90), 0, Math.PI * 2)
+    ctx.stroke()
+  }
+  ctx.globalAlpha = 1
+}
+
+function arrow(ctx: CanvasRenderingContext2D, x: number, y: number, angle: number, s: number): void {
+  const at = (a: number, d: number): [number, number] => [x + d * Math.cos(angle + a), y + d * Math.sin(angle + a)]
+  ctx.fillStyle = COLORS.amber
   ctx.beginPath()
-  ctx.moveTo(th.x, th.y - s)
-  ctx.lineTo(th.x + s, th.y)
-  ctx.lineTo(th.x, th.y + s)
-  ctx.lineTo(th.x - s, th.y)
+  ctx.moveTo(...at(0, s))
+  ctx.lineTo(...at(2.45, s))
+  ctx.lineTo(...at(Math.PI, s * 0.35))
+  ctx.lineTo(...at(-2.45, s))
   ctx.closePath()
   ctx.fill()
-  ctx.strokeStyle = COLORS.bg
-  ctx.lineWidth = 3
-  line(ctx, th.x, th.y - 6, th.x, th.y + 3)
-  ctx.fillStyle = COLORS.bg
-  ctx.beginPath()
-  ctx.arc(th.x, th.y + 7, 1.8, 0, Math.PI * 2)
-  ctx.fill()
-  ctx.globalAlpha = 1
 }
 
 function drawSidePanel(ctx: CanvasRenderingContext2D, game: Game): void {
@@ -325,19 +331,30 @@ function drawSidePanel(ctx: CanvasRenderingContext2D, game: Game): void {
   ctx.strokeStyle = COLORS.line
   ctx.lineWidth = 1
   line(ctx, x + 18, ly - 12, x + w - 18, ly - 12)
-  legend(ctx, x + 30, ly + 12, 'ring', 'Click')
-  legend(ctx, x + 128, ly + 12, 'decoy', 'Skip')
-  legend(ctx, x + 226, ly + 12, 'threat', 'Stop')
+  legend(ctx, x + 28, ly + 12, 'ring', 'Click')
+  legend(ctx, x + 104, ly + 12, 'decoy', 'Skip')
+  legend(ctx, x + 182, ly + 12, 'threat', 'Stop')
+  legend(ctx, x + 256, ly + 12, 'ally', 'Friend')
 }
 
-function legend(ctx: CanvasRenderingContext2D, x: number, y: number, kind: 'ring' | 'decoy' | 'threat', label: string): void {
-  if (kind === 'ring') {
+function legend(ctx: CanvasRenderingContext2D, x: number, y: number, kind: 'ring' | 'decoy' | 'threat' | 'ally', label: string): void {
+  if (kind === 'threat') {
+    arrow(ctx, x, y, -Math.PI / 2, 12)
+  } else if (kind === 'ally') {
+    ctx.fillStyle = COLORS.blue
+    ctx.beginPath()
+    ctx.arc(x, y, 9, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = '#dbe6ff'
+    ctx.lineWidth = 2
+    ctx.stroke()
+  } else if (kind === 'ring') {
     ctx.fillStyle = COLORS.cyan
     ctx.beginPath()
     ctx.arc(x, y, 9, 0, Math.PI * 2)
     ctx.fill()
   } else {
-    ctx.fillStyle = kind === 'decoy' ? COLORS.magenta : COLORS.amber
+    ctx.fillStyle = COLORS.magenta
     ctx.beginPath()
     ctx.moveTo(x, y - 11)
     ctx.lineTo(x + 11, y)
@@ -345,18 +362,16 @@ function legend(ctx: CanvasRenderingContext2D, x: number, y: number, kind: 'ring
     ctx.lineTo(x - 11, y)
     ctx.closePath()
     ctx.fill()
-    if (kind === 'decoy') {
-      ctx.strokeStyle = COLORS.bg
-      ctx.lineWidth = 3
-      line(ctx, x - 4, y - 4, x + 4, y + 4)
-      line(ctx, x + 4, y - 4, x - 4, y + 4)
-    }
+    ctx.strokeStyle = COLORS.bg
+    ctx.lineWidth = 3
+    line(ctx, x - 4, y - 4, x + 4, y + 4)
+    line(ctx, x + 4, y - 4, x - 4, y + 4)
   }
   ctx.fillStyle = COLORS.dim
   ctx.font = font(15, 700)
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
-  ctx.fillText(label, x + 18, y)
+  ctx.fillText(label, x + 16, y)
 }
 
 function drawEffects(ctx: CanvasRenderingContext2D, view: View): void {
