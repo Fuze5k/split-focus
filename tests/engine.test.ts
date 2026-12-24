@@ -150,7 +150,10 @@ describe('determinism and balance', () => {
 
 describe('profile', () => {
   const rec = (busy: number[], idle: number[]) => ({
-    hits: [...busy.map((reactionMs) => ({ reactionMs, busy: true })), ...idle.map((reactionMs) => ({ reactionMs, busy: false }))],
+    hits: [
+      ...busy.map((reactionMs, i) => ({ reactionMs, busy: true, spawnT: 1000 * i })),
+      ...idle.map((reactionMs, i) => ({ reactionMs, busy: false, spawnT: 1000 * i + 500 })),
+    ],
     strays: 0,
     expired: 0,
     decoyHits: 0,
@@ -160,13 +163,30 @@ describe('profile', () => {
     allyClicks: 0,
   })
 
-  it('split cost is the median reaction with a threat live minus the median without, and is withheld on too few samples', () => {
+  it('split cost compares rings that appeared close together, with and without a threat', () => {
     const many = Array(MIN_SPLIT_SAMPLES).fill(0)
     const p = buildProfile(5000, 3, rec(many.map(() => 700), many.map(() => 540)))
     expect(p.splitCostMs).toBe(160)
-    const few = buildProfile(5000, 3, rec([700, 700], many.map(() => 540)))
-    expect(few.splitCostMs).toBeNull()
     expect(insight(p)).toContain('160 ms')
+  })
+
+  it('split cost is withheld on too few samples, and when the run is too noisy to tell', () => {
+    const many = Array(MIN_SPLIT_SAMPLES).fill(0)
+    expect(buildProfile(5000, 3, rec([700, 700], many.map(() => 540))).splitCostMs).toBeNull()
+    const noisy = buildProfile(5000, 3, rec([200, 900, 250, 850, 300, 800, 350, 750], many.map(() => 540)))
+    expect(noisy.splitCostMs).toBeNull()
+    expect(insight(noisy)).not.toContain('split')
+  })
+
+  it('harder rings late in the run do not read as a negative split cost', () => {
+    // every ring is hit at 40% of its life: threats come late, when lives are short, and there is no real cost
+    const hits = Array.from({ length: 80 }, (_, i) => {
+      const spawnT = i * 1100
+      return { spawnT, reactionMs: Math.round((1800 - (950 * spawnT) / 90_000) * 0.4), busy: i % 2 === 0 && i > 20 }
+    })
+    const cost = buildProfile(5000, 3, { ...rec([], []), hits }).splitCostMs
+    expect(cost).not.toBeNull()
+    expect(cost).toBeLessThanOrEqual(10)
   })
 
   it('awareness ignores threats still travelling when the clock ran out', () => {

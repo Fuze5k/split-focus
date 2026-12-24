@@ -63,7 +63,7 @@ export type GameEvent =
 
 /** Raw facts of one session. Everything the score screen shows is computed from these (see profile.ts). */
 export interface Records {
-  hits: { reactionMs: number; busy: boolean }[]
+  hits: { reactionMs: number; busy: boolean; spawnT: number }[]
   strays: number
   expired: number
   decoyHits: number
@@ -305,7 +305,7 @@ export class Game {
     const age = this.t - best.spawnT
     const fast = Math.max(0, 1 - age / best.life)
     const points = Math.round((SCORE.popBase + SCORE.popSpeedBonus * fast) * this.multiplier)
-    this.records.hits.push({ reactionMs: age, busy: best.busy })
+    this.records.hits.push({ reactionMs: age, busy: best.busy, spawnT: best.spawnT })
     this.reward(points)
     this.events.push({ type: 'hit', x: best.x, y: best.y, points })
   }

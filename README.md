@@ -74,9 +74,10 @@ Gains are multiplied by the chain: +0.25 for every 4 good actions in a row, up t
 The score never goes below zero. Difficulty ramps up over the 90 seconds: rings get smaller, faster and more frequent,
 decoys appear after about 13 seconds, and from the half-way point map threats blink and are easy to lose.
 
-**Split cost** = median time-to-hit for rings that appeared while a threat was on the map, minus the same for rings
-that appeared with a clear map. It is only shown with at least 5 samples in each group. It is a within-run indicator,
-not a lab measurement: difficulty rises during the run and a single run is short.
+**Split cost** = how much longer a ring took to hit when a threat was on the map as it appeared, compared with rings
+that appeared within 10 seconds of it on a clear map (so both had about the same size and lifetime). It is the median
+of those differences, and it is shown only when there are at least 8 of them and they point clearly to a cost or to a
+small one; otherwise the screen shows a dash. It is a within-run indicator, not a lab measurement.
 
 Tiers (Spark, Ember, Blaze, Nova, Zenith) were set against simulated players of four skill levels (see Tests).
 They have **not** been calibrated on real players yet: a booth operator can change the thresholds in

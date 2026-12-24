@@ -25,14 +25,18 @@ export interface Profile {
   reactionMs: number | null
   /** share of map threats stopped before they reached the core; null when none appeared */
   awareness: number | null
-  /** how much slower the median reaction was while a threat was on the map, ms; null without enough samples */
+  /** how much slower rings were hit while a threat was on the map, ms; null when the run cannot tell */
   splitCostMs: number | null
   hits: number
   bestChain: number
 }
 
-/** Both groups need this many samples, otherwise the split cost is noise and is not reported. */
-export const MIN_SPLIT_SAMPLES = 5
+/** Fewer comparable rings than this and nothing is said about the split cost. */
+export const MIN_SPLIT_SAMPLES = 8
+/** Rings get smaller and shorter all the time, so only rings that appeared this close together are compared. */
+export const SPLIT_WINDOW_MS = 10_000
+/** A cost under this counts as small. */
+const SMALL_COST_MS = 120
 
 export function median(values: number[]): number | null {
   if (values.length === 0) return null
@@ -44,17 +48,34 @@ export function median(values: number[]): number | null {
   return s.length % 2 ? hi : ((lo ?? hi) + hi) / 2
 }
 
+/**
+ * The extra time a ring took when a threat was on the map, against rings of about the same difficulty without one.
+ * Every "threat" ring with at least two clear-map neighbours in time gives one difference; the answer is their median.
+ * One run is short and noisy, so the number is given only when its 90% interval (from the order of the differences)
+ * shows either a real cost or a small one. Otherwise the result is null.
+ */
+export function splitCost(hits: Records['hits']): number | null {
+  const clear = hits.filter((h) => !h.busy)
+  const diffs: number[] = []
+  for (const h of hits) {
+    if (!h.busy) continue
+    const near = median(clear.filter((c) => Math.abs(c.spawnT - h.spawnT) <= SPLIT_WINDOW_MS).map((c) => c.reactionMs))
+    const neighbours = clear.filter((c) => Math.abs(c.spawnT - h.spawnT) <= SPLIT_WINDOW_MS).length
+    if (near !== null && neighbours >= 2) diffs.push(h.reactionMs - near)
+  }
+  const n = diffs.length
+  if (n < MIN_SPLIT_SAMPLES) return null
+  diffs.sort((a, b) => a - b)
+  const k = Math.max(0, Math.floor(n / 2 - 0.82 * Math.sqrt(n)))
+  const low = diffs[k]!
+  const high = diffs[n - 1 - k]!
+  if (low <= 0 && high >= SMALL_COST_MS) return null
+  return Math.max(0, Math.round(median(diffs)!))
+}
+
 export function buildProfile(score: number, bestChain: number, rec: Records): Profile {
   const hits = rec.hits.length
   const clicks = hits + rec.strays + rec.decoyHits + rec.allyClicks
-  const busy = rec.hits.filter((h) => h.busy).map((h) => h.reactionMs)
-  const idle = rec.hits.filter((h) => !h.busy).map((h) => h.reactionMs)
-  let splitCostMs: number | null = null
-  if (busy.length >= MIN_SPLIT_SAMPLES && idle.length >= MIN_SPLIT_SAMPLES) {
-    const b = median(busy)
-    const i = median(idle)
-    if (b !== null && i !== null) splitCostMs = Math.round(b - i)
-  }
   // threats still travelling when the clock ends are neither stopped nor leaked: they do not count against the player
   const resolved = rec.intercepts.length + rec.leaks
   const medianReaction = median(rec.hits.map((h) => h.reactionMs))
@@ -64,7 +85,7 @@ export function buildProfile(score: number, bestChain: number, rec: Records): Pr
     accuracy: clicks === 0 ? null : hits / clicks,
     reactionMs: medianReaction === null ? null : Math.round(medianReaction),
     awareness: resolved === 0 ? null : rec.intercepts.length / resolved,
-    splitCostMs,
+    splitCostMs: splitCost(rec.hits),
     hits,
     bestChain,
   }

@@ -13,7 +13,8 @@ what the minimap shows. Split Focus puts both on one screen: an arena task and a
 cursor. The mouse has to travel between them, so the cost of switching attention shows up directly in the numbers.
 
 The score screen reports four things taken from the run itself: accuracy, median reaction, share of map threats
-stopped, and the **split cost** (reaction with a threat live minus reaction with a clear map). One sentence picks the
+stopped, and the **split cost** (reaction with a threat live against reaction with a clear map, on rings of about the
+same difficulty). One sentence picks the
 weakest area and tells the player what to work on. A player leaves with something to improve, not only a number.
 
 ## Design decisions and why
@@ -51,6 +52,7 @@ weakest area and tells the player what to work on. A player leaves with somethin
 
 - The tier thresholds and the difficulty ramp are tuned on simulated players, not on real visitors. The first day at a
   booth is the real calibration, and the thresholds are one table in `src/engine/profile.ts`.
-- The split cost is a within-run indicator. Difficulty rises during the run, and a single 90-second run is short, so
-  it is shown only with enough samples and is never presented as a diagnosis.
+- The split cost is a within-run indicator. Difficulty rises during the run, so only rings that appeared within 10
+  seconds of each other are compared. A single 90-second run is short, so the number is often withheld, and it is never
+  presented as a diagnosis.
 - No Riot content is used: the game is original (shapes, names, sounds are generated in code).
