@@ -53,7 +53,7 @@ longer contains it (a stale index), which is not counted.
 
 ## What the tests and the run cover
 
-39 unit and integration tests (about 1 second), plus `e2e/run.mjs`, which drives a real Chromium against the real
+41 unit and integration tests (about 1 second), plus `e2e/run.mjs`, which drives a real Chromium against the real
 booth server: title demo, countdown, play, score screen, initials, board, second monitor updating live, clean reset,
 walk-away timeout, a **server outage with later delivery of the queued score**, browser-only mode and (with `--full`)
 a complete 90-second session.

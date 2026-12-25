@@ -86,7 +86,7 @@ They have **not** been calibrated on real players yet: a booth operator can chan
 ## Tests
 
 ```bash
-npm test                 # 39 unit and integration tests (about 1 s)
+npm test                 # 41 unit and integration tests (about 1 s)
 npm run build            # type-check and production build
 node e2e/run.mjs         # real browser, real server, real mouse events; add --full for a complete 90 s session
 ```
