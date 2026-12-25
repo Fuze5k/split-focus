@@ -97,7 +97,8 @@ function fillResults(p: Profile): void {
   $('r-acc').textContent = p.accuracy === null ? '-' : `${Math.round(p.accuracy * 100)}%`
   $('r-react').textContent = p.reactionMs === null ? '-' : `${p.reactionMs} ms`
   $('r-aware').textContent = p.awareness === null ? '-' : `${Math.round(p.awareness * 100)}%`
-  $('r-split').textContent = p.splitCostMs === null ? '-' : `${p.splitCostMs > 0 ? '+' : ''}${p.splitCostMs} ms`
+  // 0 is a floor, not a reading: the rings hit with an enemy on the map were not slower than the others
+  $('r-split').textContent = p.splitCostMs === null ? '-' : p.splitCostMs > 0 ? `+${p.splitCostMs} ms` : 'none'
   $('r-insight').textContent = insight(p)
   // a run without a single point has no place to brag about, even on an empty board
   const place = p.score > 0 ? projectedPlace(snapshot, p.score) : null

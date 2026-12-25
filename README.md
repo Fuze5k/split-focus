@@ -77,7 +77,8 @@ decoys appear after about 13 seconds, and from the half-way point map threats bl
 **Split cost** = how much longer a ring took to hit when a threat was on the map as it appeared, compared with rings
 that appeared within 10 seconds of it on a clear map (so both had about the same size and lifetime). It is the median
 of those differences, and it is shown only when there are at least 8 of them and they point clearly to a cost or to a
-small one; otherwise the screen shows a dash. It is a within-run indicator, not a lab measurement.
+small one; otherwise the screen shows a dash. When those rings were not slower at all, the screen says "none" rather
+than 0 ms. It is a within-run indicator, not a lab measurement, and it only knows about the rings you did hit.
 
 Tiers (Spark, Ember, Blaze, Nova, Zenith) were set against simulated players of four skill levels (see Tests).
 They have **not** been calibrated on real players yet: a booth operator can change the thresholds in
