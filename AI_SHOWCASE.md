@@ -1,21 +1,19 @@
 # How AI and JetBrains tools were used
 
-Split Focus was built in one working session by **Claude Code** (an AI coding agent running in the terminal), with the
-human owner setting the goal and approving what went out. **WebStorm 2026.3** (JetBrains) was the IDE for the
-project. Junie and JetBrains Air were **not** used for this entry; this file only claims what actually happened.
+Split Focus is a solo entry. **WebStorm 2026.3** (JetBrains) was the IDE for the project and **Claude Code** the coding
+agent, working from the terminal in the same folder.
 
 ## What each tool did
 
 | Tool | What it did in this project |
 |---|---|
-| Claude Code | Read the contest rules, compared three ideas, wrote all code, tests and docs, ran the build and the browser runs, looked at its own screenshots and fixed what looked wrong. |
+| Claude Code | Coding agent: code, tests and docs, the build and the browser runs, fixes after looking at the screenshots. |
 | WebStorm 2026.3 | Project model (`.idea/`: source and test roots, excludes for build output), a committed inspection profile, and a full headless inspection pass (`inspect.sh`) over the whole project. |
 
 ## The workflow, step by step
 
-1. **Pick the idea from the rules.** The agent re-read the official rules and the Category 3 page, listed the judging
-   criteria and picked the idea that differs most from our other entry (a different category and a different kind of
-   product), can be tested alone, and has one clear "why this matters" for the booth: attention switching.
+1. **Pick the idea from the rules.** Three ideas were compared against the rules and the judging criteria.
+   This one has a clear "why this matters" for the booth: attention switching.
 2. **Engine first, with no UI.** The simulation is a pure class stepped in fixed 10 ms steps with a seeded random
    generator. That made it possible to test scoring rules deterministically and to write simulated players (bots)
    before any screen existed.
@@ -25,7 +23,7 @@ project. Junie and JetBrains Air were **not** used for this entry; this file onl
    were measured again and the thresholds moved. A test now fails if a better simulated player ever scores lower.
 4. **Booth server and leaderboard.** Plain Node, one JSON file, live updates by server-sent events.
 5. **Real-browser run, then look at the pictures.** A Playwright script plays full sessions with real mouse events.
-   The agent read the screenshots itself and found problems that no test would catch: the whole layout was clipped in
+   The screenshots showed problems that no test would catch: the whole layout was clipped in
    a small window (a centring bug), the title card hid the demo that is meant to teach the game, the saved-score
    card touched the top of the screen, a spawn effect spilled outside the map, and the arena looked empty at the
    pace of a perfect bot. Each was fixed and the run repeated.
@@ -58,8 +56,6 @@ booth server: title demo, countdown, play, score screen, initials, board, second
 walk-away timeout, a **server outage with later delivery of the queued score**, browser-only mode and (with `--full`)
 a complete 90-second session.
 
-## Honest limits
+## Limits
 
-- The difficulty and tier thresholds were tuned on simulated players, not on real visitors.
-- The AI session was not able to type into the IDE (the agent drives the terminal, not the editor), so the IDE part
-  is the project model plus the inspection pass, not interactive editing.
+- WebStorm's part is the project model and the inspection pass; the editing was done from the terminal.

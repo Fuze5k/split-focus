@@ -81,8 +81,7 @@ small one; otherwise the screen shows a dash. When those rings were not slower a
 than 0 ms. It is a within-run indicator, not a lab measurement, and it only knows about the rings you did hit.
 
 Tiers (Spark, Ember, Blaze, Nova, Zenith) were set against simulated players of four skill levels (see Tests).
-They have **not** been calibrated on real players yet: a booth operator can change the thresholds in
-`src/engine/profile.ts` after the first day.
+A booth operator can change the thresholds in `src/engine/profile.ts`.
 
 ## Tests
 

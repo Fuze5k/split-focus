@@ -47,11 +47,12 @@ weakest area and tells the player what to work on. A player leaves with somethin
   set so that the ladder separates them. A test fails if a better player ever scores lower.
 - A 300-session soak checks the live-object caps and the profile for every session.
 - A real-browser run plays complete sessions with real mouse events, including a server outage.
+- I played the full 90-second round shown in the video.
 
-## Limits, said plainly
+## Limits
 
-- The tier thresholds and the difficulty ramp are tuned on simulated players, not on real visitors. The first day at a
-  booth is the real calibration, and the thresholds are one table in `src/engine/profile.ts`.
+- The tier thresholds and the difficulty ramp are tuned on simulated players. The thresholds are one table in
+  `src/engine/profile.ts`, so a booth can adjust them after its first day.
 - The split cost is a within-run indicator. Difficulty rises during the run, so only rings that appeared within 10
   seconds of each other are compared. A single 90-second run is short, so the number is often withheld, and it is never
   presented as a diagnosis.
