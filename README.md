@@ -118,8 +118,8 @@ balance checkable.
 
 ## Built with
 
-Written with Claude Code, with WebStorm (JetBrains) for the IDE side: project model and a headless inspection pass.
-See [AI_SHOWCASE.md](AI_SHOWCASE.md) for what each tool did and [METHODOLOGY.md](METHODOLOGY.md) for the design
+WebStorm (JetBrains): project model and a headless inspection pass. Also used: Claude Code.
+See [AI_SHOWCASE.md](AI_SHOWCASE.md) for the workflow and [METHODOLOGY.md](METHODOLOGY.md) for the design
 reasoning. The `.idea/` folder is committed as evidence.
 
 ## Licence
